@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar surface" data-animate="intro">
+        <input
+          id="workspace-name-input"
+          class="workspace-name-input"
+          type="text"
+          value="workspace"
+          aria-label="Workspace name"
+        />
+        <div class="topbar-actions">
+          <button id="new-channel-button" class="ghost-button" type="button">+ channel</button>
+          <button id="new-doc-button" class="ghost-button" type="button">+ doc</button>
+          <span id="sync-status" class="sync-status">connecting</span>
+        </div>
+      </header>
+
+      <div class="workspace-grid">
+        <aside class="sidebar surface" data-animate="intro">
+          <div id="channel-list" class="channel-list"></div>
+        </aside>
+
+        <main class="content surface" data-animate="intro">
+          <section class="editor-panel">
+            <input
+              id="doc-title-input"
+              class="doc-title-input"
+              type="text"
+              value="untitled"
+              aria-label="Document title"
+            />
+
+            <div class="toolbar">
+              <button id="bold-button" class="toolbar-button" type="button" aria-label="Bold">
+                B
+              </button>
+
+              <select id="font-family-select" class="toolbar-select" aria-label="Font">
+                <option value="'Space Grotesk', sans-serif">Space</option>
+                <option value="'IBM Plex Sans', sans-serif">Plex</option>
+                <option value="'Newsreader', serif">Newsreader</option>
+              </select>
+
+              <select id="font-size-select" class="toolbar-select" aria-label="Size">
+                <option value="14px">14</option>
+                <option value="16px">16</option>
+                <option value="18px" selected>18</option>
+                <option value="22px">22</option>
+                <option value="28px">28</option>
+              </select>
+
+              <select id="line-height-select" class="toolbar-select" aria-label="Spacing">
+                <option value="1.2">tight</option>
+                <option value="1.5">base</option>
+                <option value="1.8" selected>wide</option>
+                <option value="2.2">extra</option>
+              </select>
+
+              <input
+                id="text-color-input"
+                class="color-input"
+                type="color"
+                value="#ffffff"
+                aria-label="Text color"
+              />
+            </div>
+
+            <div id="editor" class="doc-editor" contenteditable="true" spellcheck="true"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

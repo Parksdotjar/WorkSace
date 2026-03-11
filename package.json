@@ -1,0 +1,7 @@
+{
+  "name": "ideaflow-workspace",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "workspaceName": "workspace",
+  "channels": [
+    {
+      "id": "channel-main",
+      "name": "main",
+      "docs": [
+        {
+          "id": "doc-main",
+          "title": "untitled",
+          "lastEdited": "2026-03-11T00:00:00.000Z",
+          "content": "",
+          "style": {
+            "fontFamily": "'Space Grotesk', sans-serif",
+            "fontSize": "18px",
+            "lineHeight": "1.8",
+            "color": "#ffffff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "channel-rrx6sqxg",
+      "name": "Parks",
+      "docs": [
+        {
+          "id": "doc-u9d8ql0e",
+          "title": "Parks",
+          "lastEdited": "2026-03-11T01:04:29.690Z",
+          "content": "",
+          "style": {
+            "fontFamily": "'Space Grotesk', sans-serif",
+            "fontSize": "18px",
+            "lineHeight": "1.8",
+            "color": "#ffffff"
+          }
+        },
+        {
+          "id": "doc-zv5qb5e7",
+          "title": "test",
+          "lastEdited": "2026-03-11T01:16:14.016Z",
+          "content": "",
+          "style": {
+            "fontFamily": "'Space Grotesk', sans-serif",
+            "fontSize": "28px",
+            "lineHeight": "1.8",
+            "color": "#ffffff"
+          }
+        }
+      ]
+    }
+  ]
+}

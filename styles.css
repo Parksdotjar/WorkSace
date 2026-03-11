@@ -1,0 +1,422 @@
+:root {
+  --bg: #000000;
+  --panel: rgba(255, 255, 255, 0.02);
+  --panel-strong: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.32);
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.54);
+  --muted-strong: rgba(255, 255, 255, 0.72);
+  --radius: 20px;
+  --radius-small: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+input,
+select,
+.doc-editor {
+  color: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 20px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+}
+
+.surface {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.workspace-name-input,
+.doc-title-input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.workspace-name-input:focus,
+.doc-title-input:focus,
+.toolbar-select:focus,
+.ghost-button:focus,
+.toolbar-button:focus,
+.color-input:focus,
+.doc-editor:focus {
+  outline: none;
+}
+
+.workspace-name-input {
+  max-width: 420px;
+  padding: 0;
+  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ghost-button,
+.toolbar-button,
+.toolbar-select,
+.color-input {
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.ghost-button:disabled,
+.toolbar-button:disabled,
+.toolbar-select:disabled,
+.color-input:disabled,
+.workspace-name-input:disabled,
+.doc-title-input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ghost-button,
+.toolbar-button {
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.toolbar-button {
+  min-width: 40px;
+  font-weight: 700;
+}
+
+.toolbar-button.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.toolbar-select {
+  min-width: 108px;
+  padding: 0 14px;
+  cursor: pointer;
+  appearance: none;
+}
+
+.color-input {
+  width: 44px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 999px;
+}
+
+.sync-status {
+  min-width: 96px;
+  color: var(--muted);
+  text-align: right;
+  font-size: 0.88rem;
+}
+
+.workspace-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.sidebar,
+.content {
+  min-height: 0;
+}
+
+.sidebar {
+  padding: 14px 12px;
+  overflow: auto;
+}
+
+.channel-list {
+  display: grid;
+  gap: 6px;
+}
+
+.channel-folder {
+  display: grid;
+  gap: 6px;
+}
+
+.channel-button,
+.doc-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-strong);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.channel-button:hover,
+.doc-item:hover,
+.ghost-button:hover,
+.toolbar-button:hover,
+.toolbar-select:hover,
+.color-input:hover {
+  border-color: var(--line-strong);
+}
+
+.channel-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.channel-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.folder-mark {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: lowercase;
+}
+
+.folder-icon {
+  position: relative;
+  width: 15px;
+  height: 11px;
+  flex: 0 0 15px;
+  border: 1.5px solid rgba(255, 255, 255, 0.62);
+  border-radius: 3px;
+}
+
+.folder-icon::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: -4px;
+  width: 7px;
+  height: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.62);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.doc-list {
+  display: grid;
+  gap: 4px;
+  padding-left: 26px;
+}
+
+.doc-item {
+  min-height: 34px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.channel-button.active {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.channel-button.active .folder-mark {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.doc-item.active {
+  background: #f4f4f4;
+  color: #000000;
+  border-color: #f4f4f4;
+  font-weight: 500;
+}
+
+.content {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.editor-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px;
+}
+
+.doc-title-input {
+  padding: 8px 6px 0;
+  font-size: clamp(2.6rem, 8vw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: -0.08em;
+  line-height: 0.95;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel-strong);
+}
+
+.doc-editor {
+  min-height: 58vh;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.82);
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.doc-editor[contenteditable="false"] {
+  opacity: 0.4;
+}
+
+.doc-editor:empty::before {
+  content: "";
+}
+
+.doc-editor p,
+.doc-editor h1,
+.doc-editor h2,
+.doc-editor h3,
+.doc-editor ul,
+.doc-editor ol,
+.doc-editor blockquote {
+  margin: 0 0 0.8em;
+}
+
+.doc-editor h1,
+.doc-editor h2,
+.doc-editor h3 {
+  font-weight: 700;
+  line-height: 1;
+}
+
+.doc-editor h1 {
+  font-size: 1.8em;
+}
+
+.doc-editor h2 {
+  font-size: 1.45em;
+}
+
+.doc-editor h3 {
+  font-size: 1.16em;
+}
+
+.doc-editor blockquote {
+  padding-left: 14px;
+  border-left: 2px solid rgba(255, 255, 255, 0.22);
+  color: var(--muted-strong);
+}
+
+.doc-editor ul,
+.doc-editor ol {
+  padding-left: 1.25em;
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+@media (max-width: 920px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    order: 2;
+  }
+
+  .content {
+    order: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .doc-title-input {
+    font-size: 2.8rem;
+  }
+}
